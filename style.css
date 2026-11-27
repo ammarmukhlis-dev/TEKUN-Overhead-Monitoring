@@ -1,0 +1,249 @@
+
+/* =================================
+   1. GENERAL WEBSITE DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* =================================
+   2. WEBSITE HEADER
+================================= */
+
+header {
+    background-color: #142d4e;
+    color: white;
+    padding: 30px 40px;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* =================================
+   3. MAIN CONTENT
+================================= */
+
+main {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 25px;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+section h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+    color: #142d4e;
+}
+
+/* =================================
+   4. MONTH SELECTION
+================================= */
+
+section:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+section:first-child h2 {
+    margin-bottom: 0;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
+    font-size: 14px;
+    width: 100%;
+    background-color: white;
+}
+
+/* =================================
+   5. SUMMARY DASHBOARD CARDS
+================================= */
+
+section:nth-of-type(2) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+section:nth-of-type(2) > div {
+    background-color: white;
+    padding: 23px;
+    border-radius: 12px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+section:nth-of-type(2) h3 {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+section:nth-of-type(2) p {
+    color: #142d4e;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* =================================
+   6. EXPENSE FORM
+================================= */
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+form input,
+form select {
+    margin-bottom: 18px;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* =================================
+   7. EXPENSE TABLE
+================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+td button {
+    background-color: #dc2626;
+    padding: 8px 12px;
+}
+
+td button:hover {
+    background-color: #b91c1c;
+}
+
+/* =================================
+   8. OVERHEAD MONITORING
+================================= */
+
+#comparison {
+    background-color: #fff7ed;
+    color: #c2410c;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* =================================
+   9. COST SAVING SUGGESTIONS
+================================= */
+
+#suggestions p {
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f0fdf4;
+    color: #166534;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+/* =================================
+   10. MOBILE RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 23px 18px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    main {
+        padding: 0 14px;
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    section:first-child {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    section:nth-of-type(2) {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        min-width: 500px;
+    }
+
+    section:has(table) {
+        overflow-x: auto;
+    }
+}
