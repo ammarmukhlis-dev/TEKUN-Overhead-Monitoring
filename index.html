@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SME Expense Monitor</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #1e293b;
+}
+
+header {
+  background: #142d4e;
+  color: white;
+  padding: 25px;
+}
+
+header p {
+  color: #cbd5e1;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.card, .panel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0000000a;
+}
+
+.card h2 {
+  color: #2563eb;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.alert {
+  padding: 15px;
+  border-radius: 8px;
+  background: #fff7ed;
+  color: #c2410c;
+  margin-bottom: 15px;
+}
+
+.good {
+  background: #dcfce7;
+  color: #166534;
+}
+
+@media(max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SME Expense & Overhead Monitor</h1>
+  <p>Smart Expense Monitoring System for SMEs</p>
+</header>
+
+<div class="container">
+
+  <div class="panel">
+    <h2>Monthly Expense Dashboard</h2>
+
+    <label>Select Month</label>
+    <input type="month" id="month" />
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <p>Total Overhead</p>
+      <h2 id="total">RM 0.00</h2>
+    </div>
+
+    <div class="card">
+      <p>Fixed Cost</p>
+      <h2 id="fixed">RM 0.00</h2>
+    </div>
+
+    <div class="card">
+      <p>Variable Cost</p>
+      <h2 id="variable">RM 0.00</h2>
+    </div>
+
+  </div>
+
+  <div class="panel">
+    <h2>Record New Expense</h2>
+
+    <form id="expenseForm">
+
+      <label>Expense Category</label>
+      <select id="category" required>
+        <option value="Electricity">Electricity</option>
+        <option value="Water">Water</option>
+        <option value="Rental">Rental</option>
+        <option value="Salary">Salary</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <label>Cost Type</label>
+      <select id="type" required>
+        <option value="Fixed">Fixed Cost</option>
+        <option value="Variable">Variable Cost</option>
+      </select>
+
+      <label>Amount (RM)</label>
+      <input type="number" id="amount"
+        placeholder="Enter amount" min="0.01"
+        step="0.01" required />
+
+      <button type="submit">Add Expense</button>
+
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Expense Records</h2>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="expenseList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Overhead Monitoring</h2>
+    <div id="comparison">
+      No previous month data available.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Smart Cost Saving Suggestions</h2>
+    <div id="suggestions">
+      Add expenses to receive suggestions.
+    </div>
+  </div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("expenseForm");
+const monthInput = document.getElementById("month");
+
+// Retrieve saved records
+let expenses = JSON.parse(
+  localStorage.getItem("expenses") || "[]"
+);
+
+// Set current month
+monthInput.value = new Date().toISOString().slice(0,7);
+
+// Save data
+function saveData() {
+  localStorage.setItem(
+    "expenses",
+    JSON.stringify(expenses)
+  );
+}
+
+// Format currency
+function money(amount) {
+  return "RM " + amount.toLocaleString(
+    "en-MY",
+    {minimumFractionDigits: 2}
+  );
+}
+
+// Add new expense
+form.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const expense = {
+    id: Date.now(),
+    month: monthInput.value,
+    category: document.getElementById("category").value,
+    type: document.getElementById("type").value,
+    amount: Number(document.getElementById("amount").value)
+  };
+
+  expenses.push(expense);
+
+  saveData();
+  form.reset();
+  renderDashboard();
+
+});
+
+// Previous month calculation
+function previousMonth(month) {
+  const date = new Date(month + "-01T12:00:00");
+  date.setMonth(date.getMonth() - 1);
+  return date.toISOString().slice(0,7);
+}
+
+// Display dashboard
+function renderDashboard() {
+
+  const selectedMonth = monthInput.value;
+
+  const current = expenses.filter(
+    e => e.month === selectedMonth
+  );
+
+  const previous = expenses.filter(
+    e => e.month === previousMonth(selectedMonth)
+  );
+
+  const total = current.reduce(
+    (sum,e) => sum + e.amount, 0
+  );
+
+  const fixed = current
+    .filter(e => e.type === "Fixed")
+    .reduce((sum,e) => sum + e.amount, 0);
+
+  const variable = current
+    .filter(e => e.type === "Variable")
+    .reduce((sum,e) => sum + e.amount, 0);
+
+  const previousTotal = previous.reduce(
+    (sum,e) => sum + e.amount, 0
+  );
+
+  document.getElementById("total").textContent =
+    money(total);
+
+  document.getElementById("fixed").textContent =
+    money(fixed);
+
+  document.getElementById("variable").textContent =
+    money(variable);
+
+  // Display expense records
+  const list = document.getElementById("expenseList");
+
+  list.innerHTML = "";
+
+  current.forEach(e => {
+
+    const row = document.createElement("tr");
+
+    [e.category, e.type, money(e.amount)].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    const actionCell = document.createElement("td");
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", () => {
+      expenses = expenses.filter(item => item.id !== e.id);
+      saveData();
+      renderDashboard();
+    });
+
+    actionCell.appendChild(deleteButton);
+    row.appendChild(actionCell);
+    list.appendChild(row);
+
+  });
+
+  // Compare monthly overhead
+  const comparison = document.getElementById("comparison");
+
+  if (previous.length === 0) {
+
+    comparison.textContent =
+      "No previous month data available.";
+
+  } else if (total > previousTotal) {
+
+    const increase = previousTotal > 0
+      ? ((total - previousTotal) / previousTotal) * 100
+      : 0;
+
+    comparison.textContent =
+      "Warning! Overhead increased by " +
+      increase.toFixed(1) + "% compared to previous month.";
+
+  } else if (total < previousTotal) {
+
+    const decrease =
+      ((previousTotal - total) / previousTotal) * 100;
+
+    comparison.textContent =
+      "Good! Overhead decreased by " +
+      decrease.toFixed(1) + "% compared to previous month.";
+
+  } else {
+
+    comparison.textContent =
+      "Overhead remains unchanged.";
+
+  }
+
+  // Cost saving recommendations
+  const suggestions = document.getElementById("suggestions");
+
+  let advice = [];
+
+  if (current.length === 0) {
+    advice.push("Start by recording your monthly expenses.");
+  }
+
+  if (current.some(e => e.category === "Electricity")) {
+    advice.push("Review electricity usage and consider energy-saving equipment.");
+  }
+
+  if (current.some(e => e.category === "Water")) {
+    advice.push("Monitor water consumption and check for possible leaks.");
+  }
+
+  if (current.some(e => e.category === "Rental")) {
+    advice.push("Review rental agreements and consider negotiating rental rates.");
+  }
+
+  if (current.some(e => e.category === "Salary")) {
+    advice.push("Review workforce scheduling and employee productivity.");
+  }
+
+  if (current.length > 0) {
+    advice.push("Compare monthly expenses to identify unusual cost increases.");
+  }
+
+  suggestions.innerHTML = "";
+
+  advice.forEach(item => {
+    const p = document.createElement("p");
+    p.textContent = "• " + item;
+    suggestions.appendChild(p);
+  });
+
+}
+
+// Refresh dashboard when month changes
+monthInput.addEventListener("change", renderDashboard);
+
+// Initial display
+renderDashboard();
+
+</script>
+
+</body>
+</html>
