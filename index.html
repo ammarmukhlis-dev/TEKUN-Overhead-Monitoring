@@ -364,6 +364,209 @@
       .full-width { grid-column: auto; }
       .primary-btn { width: 100%; }
     }
+    
+/* Smart Overhead Alerts */
+#overheadAlertsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.overhead-alert {
+  padding: 16px;
+  border: 1px solid #fed7aa;
+  border-left: 4px solid #f59e0b;
+  border-radius: 10px;
+  background: #fff7ed;
+}
+
+.overhead-alert h3 {
+  margin: 0 0 7px;
+  color: #9a3412;
+  font-size: 13px;
+}
+
+.overhead-alert p {
+  margin: 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.overhead-alert strong {
+  color: #c2410c;
+}
+
+.overhead-no-alert {
+  padding: 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Monthly Budget Settings */
+.budget-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.budget-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.budget-form label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.budget-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172033;
+  font-size: 13px;
+  outline: none;
+}
+
+.budget-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+#budgetAlert {
+  margin-top: 20px;
+}
+
+.budget-status {
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.budget-status h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.budget-status p {
+  margin: 4px 0;
+}
+
+.budget-safe {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.budget-warning {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+}
+
+.budget-exceeded {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+/* Unusual Expense Detection */
+#unusualExpensesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.unusual-expense-alert {
+  padding: 16px;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 10px;
+  background: #fef2f2;
+}
+
+.unusual-expense-alert h3 {
+  margin: 0 0 8px;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.unusual-expense-alert p {
+  margin: 4px 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.unusual-expense-alert strong {
+  color: #b91c1c;
+}
+
+.unusual-no-alert {
+  padding: 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Smart Saving Recommendations */
+#smartRecommendationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.smart-recommendation {
+  padding: 16px;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #2563eb;
+  border-radius: 10px;
+  background: #eff6ff;
+}
+
+.smart-recommendation h3 {
+  margin: 0 0 8px;
+  color: #1d4ed8;
+  font-size: 13px;
+}
+
+.smart-recommendation p {
+  margin: 5px 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.smart-recommendation strong {
+  color: #1e40af;
+}
+
+.smart-no-recommendation {
+  padding: 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 12px;
+  line-height: 1.7;
+}
   </style>
 </head>
 <body>
@@ -383,7 +586,11 @@
         <a class="nav-link" href="#record-expense"><span class="nav-icon">＋</span> Add Expense</a>
         <a class="nav-link" href="#expense-records"><span class="nav-icon">▤</span> Expense Records</a>
         <a class="nav-link" href="#monitoring"><span class="nav-icon">◷</span> Monitoring</a>
-        <a class="nav-link" href="#suggestions"><span class="nav-icon">✦</span> Smart Suggestions</a>
+        <a class="nav-link" href="#suggestions"><span class="nav-icon">✦</span> Smart Suggestions</a>      
+        <a class="nav-link" href="#financial-reports"><span class="nav-icon">▧</span> Financial Reports</a>
+        <a class="nav-link" href="#overhead-alerts"><span class="nav-icon">⚠</span> Smart Overhead Alerts</a>
+        <a class="nav-link" href="#monthly-budget"><span class="nav-icon">＄</span> Monthly Budget</a>
+        <a class="nav-link" href="#smart-recommendations"><span class="nav-icon">✦</span> Smart Saving Recommendations</a>
       </nav>
 
       <div class="sidebar-note">
@@ -542,6 +749,86 @@
   </div>
 </section>
 
+<section class="panel" id="overhead-alerts">
+  <div class="panel-heading">
+    <div>
+      <h2>Smart Overhead Alerts</h2>
+      <p>Detect unusual increases in monthly overhead expenses.</p>
+    </div>
+    <span class="section-tag">SMART DETECTION</span>
+  </div>
+
+  <div id="overheadAlertsList">
+    <p class="form-hint">
+      Overhead alerts will appear here.
+    </p>
+  </div>
+</section>
+
+<section class="panel" id="monthly-budget">
+  <div class="panel-heading">
+    <div>
+      <h2>Monthly Budget Settings</h2>
+      <p>Set a separate spending budget for each month.</p>
+    </div>
+    <span class="section-tag">BUDGET CONTROL</span>
+  </div>
+
+  <div class="budget-form">
+    <div class="form-group">
+      <label for="monthlyBudgetInput">Monthly Budget (RM)</label>
+      <input
+        type="number"
+        id="monthlyBudgetInput"
+        placeholder="Enter your monthly budget"
+        min="0"
+        step="0.01"
+      >
+    </div>
+
+    <button type="button" id="saveBudgetBtn" class="report-btn">
+      Save Monthly Budget
+    </button>
+  </div>
+
+  <div id="budgetAlert">
+    <p class="form-hint">
+      Set your monthly budget to monitor your expenses.
+    </p>
+  </div>
+</section>
+
+<section class="panel" id="unusual-expenses">
+  <div class="panel-heading">
+    <div>
+      <h2>Unusual Expense Detection</h2>
+      <p>Identify expenses that are significantly higher than historical spending.</p>
+    </div>
+    <span class="section-tag">ANOMALY DETECTION</span>
+  </div>
+
+  <div id="unusualExpensesList">
+    <p class="form-hint">
+      Unusual expense analysis will appear here.
+    </p>
+  </div>
+</section>
+
+<section class="panel" id="smart-recommendations">
+  <div class="panel-heading">
+    <div>
+      <h2>Smart Saving Recommendations</h2>
+      <p>Actionable suggestions to help reduce business overhead costs.</p>
+    </div>
+    <span class="section-tag">SMART INSIGHTS</span>
+  </div>
+
+  <div id="smartRecommendationsList">
+    <p class="form-hint">
+      Smart saving recommendations will appear here.
+    </p>
+  </div>
+</section>
 
 <div class="section-grid">
           <div>
@@ -834,6 +1121,10 @@
     renderOverheadChart();
     renderCostBreakdownChart();
     renderCategoryAnalysis();
+    renderOverheadAlerts();
+    renderBudgetAlert();
+    renderUnusualExpenses();
+    renderSmartRecommendations();
   }
 
 // Monthly Expense Analytics Chart
@@ -1188,6 +1479,475 @@ function renderCategoryAnalysis() {
   });
 }
 
+function renderOverheadAlerts() {
+  const selectedMonth = monthInput.value;
+  const [year, month] = selectedMonth.split("-").map(Number);
+
+  const previousDate = new Date(year, month - 2, 1);
+
+  const previousMonth =
+    previousDate.getFullYear() + "-" +
+    String(previousDate.getMonth() + 1).padStart(2, "0");
+
+  const currentExpenses = expenses.filter(
+    expense => expense.month === selectedMonth
+  );
+
+  const previousExpenses = expenses.filter(
+    expense => expense.month === previousMonth
+  );
+
+  const currentTotals = {};
+  const previousTotals = {};
+
+  currentExpenses.forEach(expense => {
+    currentTotals[expense.category] =
+      (currentTotals[expense.category] || 0) +
+      Number(expense.amount || 0);
+  });
+
+  previousExpenses.forEach(expense => {
+    previousTotals[expense.category] =
+      (previousTotals[expense.category] || 0) +
+      Number(expense.amount || 0);
+  });
+
+  const alerts = [];
+
+  Object.entries(currentTotals).forEach(([category, amount]) => {
+    const previousAmount = previousTotals[category] || 0;
+
+    if (previousAmount > 0 && amount > previousAmount) {
+      const increase = amount - previousAmount;
+      const percentage = (increase / previousAmount) * 100;
+
+      alerts.push({
+        category,
+        previousAmount,
+        currentAmount: amount,
+        percentage
+      });
+    }
+  });
+
+  alerts.sort((a, b) => b.percentage - a.percentage);
+
+  const alertContainer = document.getElementById("overheadAlertsList");
+
+  if (alerts.length === 0) {
+    alertContainer.innerHTML = `
+      <div class="overhead-no-alert">
+        No overhead increases detected compared with the previous month.
+      </div>
+    `;
+    return;
+  }
+
+  alertContainer.innerHTML = alerts.map(alert => `
+    <div class="overhead-alert">
+      <h3>Overhead Increase Detected: ${alert.category}</h3>
+      <p>
+        Expense increased from
+        <strong>${money(alert.previousAmount)}</strong>
+        to
+        <strong>${money(alert.currentAmount)}</strong>.
+        <br>
+        Increase:
+        <strong>${alert.percentage.toFixed(1)}%</strong>
+      </p>
+    </div>
+  `).join("");
+}
+
+// Store monthly budgets
+let monthlyBudgets = JSON.parse(
+  localStorage.getItem("monthlyBudgets") || "{}"
+);
+
+function renderUnusualExpenses() {
+  const selectedMonth = monthInput.value;
+  const [year, month] = selectedMonth.split("-").map(Number);
+
+  const currentDate = new Date(year, month - 1, 1);
+
+  const previousMonths = [];
+
+  for (let i = 1; i <= 3; i++) {
+    const date = new Date(
+      currentDate.getFullYear(),
+      currentDate.getMonth() - i,
+      1
+    );
+
+    previousMonths.push(
+      date.getFullYear() + "-" +
+      String(date.getMonth() + 1).padStart(2, "0")
+    );
+  }
+
+  const currentExpenses = expenses.filter(
+    expense => expense.month === selectedMonth
+  );
+
+  const previousExpenses = expenses.filter(
+    expense => previousMonths.includes(expense.month)
+  );
+
+  const currentTotals = {};
+  const previousTotals = {};
+
+  currentExpenses.forEach(expense => {
+    currentTotals[expense.category] =
+      (currentTotals[expense.category] || 0) +
+      Number(expense.amount || 0);
+  });
+
+  previousExpenses.forEach(expense => {
+    previousTotals[expense.category] =
+      (previousTotals[expense.category] || 0) +
+      Number(expense.amount || 0);
+  });
+
+  const unusualExpenses = [];
+
+  Object.entries(currentTotals).forEach(([category, amount]) => {
+const monthlyValues = previousMonths.map(previousMonth => {
+  return expenses
+    .filter(expense =>
+      expense.month === previousMonth &&
+      expense.category === category
+    )
+    .reduce(
+      (total, expense) =>
+        total + Number(expense.amount || 0),
+      0
+    );
+});
+
+const hasThreeMonthsData = monthlyValues.every(
+  value => value > 0
+);
+
+const monthlyAverage = hasThreeMonthsData
+  ? monthlyValues.reduce((sum, value) => sum + value, 0) / 3
+  : 0;
+
+if (monthlyAverage > 0 && amount > monthlyAverage * 1.5) {
+
+      const increase =
+        ((amount - monthlyAverage) / monthlyAverage) * 100;
+
+      unusualExpenses.push({
+        category,
+        average: monthlyAverage,
+        current: amount,
+        increase
+      });
+    }
+  });
+
+  unusualExpenses.sort(
+    (a, b) => b.increase - a.increase
+  );
+
+  const container = document.getElementById("unusualExpensesList");
+
+  if (unusualExpenses.length === 0) {
+    container.innerHTML = `
+      <div class="unusual-no-alert">
+        No unusual expenses detected based on the previous
+        three-month average.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = unusualExpenses.map(item => `
+    <div class="unusual-expense-alert">
+      <h3>Unusual Expense Detected: ${item.category}</h3>
+
+      <p>
+        Previous 3-month average:
+        <strong>${money(item.average)}</strong>
+      </p>
+
+      <p>
+        Current month expense:
+        <strong>${money(item.current)}</strong>
+      </p>
+
+      <p>
+        Increase:
+        <strong>${item.increase.toFixed(1)}%</strong>
+      </p>
+    </div>
+  `).join("");
+}
+
+// Smart Saving Recommendations
+function renderSmartRecommendations() {
+  const selectedMonth = monthInput.value;
+  const container = document.getElementById("smartRecommendationsList");
+
+  if (!selectedMonth) {
+    container.innerHTML = `
+      <p class="form-hint">
+        Please select a month to view saving recommendations.
+      </p>
+    `;
+    return;
+  }
+
+  const recommendations = [];
+
+  const currentExpenses = expenses.filter(
+    expense => expense.month === selectedMonth
+  );
+
+  const currentTotal = currentExpenses.reduce(
+    (sum, expense) => sum + Number(expense.amount || 0),
+    0
+  );
+
+  // Check monthly budget
+  const budget = monthlyBudgets[selectedMonth] || 0;
+
+  if (budget > 0) {
+    const usage = (currentTotal / budget) * 100;
+
+    if (currentTotal > budget) {
+      recommendations.push({
+        title: "Reduce Monthly Spending",
+        reason: "Your monthly expenses have exceeded the allocated budget.",
+        action: "Review non-essential purchases, compare supplier prices and prioritise essential business expenses."
+      });
+    } else if (usage >= 80) {
+      recommendations.push({
+        title: "Monitor Your Remaining Budget",
+        reason: "You have already used " + usage.toFixed(1) + "% of your monthly budget.",
+        action: "Postpone unnecessary purchases and monitor your remaining spending carefully."
+      });
+    }
+  }
+
+  // Get previous month
+  const [year, month] = selectedMonth.split("-").map(Number);
+
+  const previousDate = new Date(year, month - 2, 1);
+
+  const previousMonth =
+    previousDate.getFullYear() + "-" +
+    String(previousDate.getMonth() + 1).padStart(2, "0");
+
+  // Helper to calculate category expenses
+  function getCategoryTotal(category, targetMonth) {
+    return expenses
+      .filter(expense =>
+        expense.month === targetMonth &&
+        expense.category === category
+      )
+      .reduce(
+        (sum, expense) => sum + Number(expense.amount || 0),
+        0
+      );
+  }
+
+  const currentCategories = [...new Set(
+    currentExpenses.map(expense => expense.category)
+  )];
+
+  const unusualCategories = [];
+
+  // Check unusual expenses using previous 3 months
+  const previousMonths = [];
+
+  for (let i = 1; i <= 3; i++) {
+    const date = new Date(year, month - 1 - i, 1);
+
+    previousMonths.push(
+      date.getFullYear() + "-" +
+      String(date.getMonth() + 1).padStart(2, "0")
+    );
+  }
+
+  currentCategories.forEach(category => {
+    const monthlyValues = previousMonths.map(
+      previousMonth => getCategoryTotal(category, previousMonth)
+    );
+
+    const hasThreeMonthsData = monthlyValues.every(
+      value => value > 0
+    );
+
+    if (hasThreeMonthsData) {
+      const average = monthlyValues.reduce(
+        (sum, value) => sum + value, 0
+      ) / 3;
+
+      const currentAmount = getCategoryTotal(category, selectedMonth);
+
+      if (currentAmount > average * 1.5) {
+        unusualCategories.push(category);
+
+        recommendations.push({
+          title: "Review Unusual " + category + " Expenses",
+          reason: category + " expenses are significantly higher than the previous three-month average.",
+          action: "Check invoices, investigate unnecessary usage and compare current prices with alternative suppliers."
+        });
+      }
+    }
+  });
+
+  // Check overhead increases from previous month
+  currentCategories.forEach(category => {
+    const currentAmount = getCategoryTotal(category, selectedMonth);
+    const previousAmount = getCategoryTotal(category, previousMonth);
+
+    if (
+      currentAmount > previousAmount &&
+      !unusualCategories.includes(category)
+    ) {
+      let action = "Review spending records, check supplier prices and identify opportunities to reduce unnecessary costs.";
+
+      const categoryName = String(category).toLowerCase();
+
+      if (categoryName.includes("electric")) {
+        action = "Monitor electricity usage, switch off unused equipment and improve air-conditioning efficiency.";
+      } else if (categoryName.includes("water")) {
+        action = "Check for water leaks and monitor daily water consumption.";
+      } else if (
+        categoryName.includes("internet") ||
+        categoryName.includes("telephone")
+      ) {
+        action = "Compare service packages and consider switching to a more cost-effective plan.";
+      } else if (
+        categoryName.includes("material") ||
+        categoryName.includes("supply") ||
+        categoryName.includes("inventory")
+      ) {
+        action = "Compare suppliers, negotiate prices and review purchasing quantities.";
+      } else if (categoryName.includes("rent")) {
+        action = "Review rental expenses and consider negotiating better rental terms.";
+      }
+
+      recommendations.push({
+        title: "Control Increasing " + category + " Costs",
+        reason: category + " expenses have increased compared with the previous month.",
+        action: action
+      });
+    }
+  });
+
+  // Display recommendations
+  if (recommendations.length === 0) {
+    container.innerHTML = `
+      <div class="smart-no-recommendation">
+        Your expenses are currently under control.
+        No saving recommendations at this time.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = recommendations.map(item => `
+    <div class="smart-recommendation">
+      <h3>${item.title}</h3>
+      <p><strong>Finding:</strong> ${item.reason}</p>
+      <p><strong>Recommended Action:</strong> ${item.action}</p>
+    </div>
+  `).join("");
+}
+
+// Save monthly budget
+function saveMonthlyBudget() {
+  const selectedMonth = monthInput.value;
+  const budgetInput = document.getElementById("monthlyBudgetInput");
+
+  const budget = Number(budgetInput.value);
+
+  if (!selectedMonth) {
+    alert("Please select a month first.");
+    return;
+  }
+
+  if (!Number.isFinite(budget) || budget <= 0) {
+    alert("Please enter a valid budget amount.");
+    return;
+  }
+
+  monthlyBudgets[selectedMonth] = budget;
+
+  localStorage.setItem(
+    "monthlyBudgets",
+    JSON.stringify(monthlyBudgets)
+  );
+
+  renderBudgetAlert();
+  renderSmartRecommendations();
+
+  alert("Monthly budget saved successfully!");
+}
+
+// Display monthly budget status
+function renderBudgetAlert() {
+  const selectedMonth = monthInput.value;
+
+  const budget = monthlyBudgets[selectedMonth] || 0;
+
+  const monthlyExpenses = expenses
+    .filter(expense => expense.month === selectedMonth)
+    .reduce(
+      (sum, expense) => sum + Number(expense.amount || 0),
+      0
+    );
+
+  const alertContainer = document.getElementById("budgetAlert");
+  const budgetInput = document.getElementById("monthlyBudgetInput");
+
+  budgetInput.value = budget > 0 ? budget : "";
+
+  if (budget <= 0) {
+    alertContainer.innerHTML = `
+      <p class="form-hint">
+        Set your monthly budget to monitor your expenses.
+      </p>
+    `;
+    return;
+  }
+
+  const remaining = budget - monthlyExpenses;
+  const percentage = (monthlyExpenses / budget) * 100;
+
+  let statusClass = "budget-safe";
+  let statusTitle = "Budget Under Control";
+
+  if (monthlyExpenses > budget) {
+    statusClass = "budget-exceeded";
+    statusTitle = "Budget Exceeded!";
+  } else if (percentage >= 80) {
+    statusClass = "budget-warning";
+    statusTitle = "Budget Almost Reached!";
+  }
+
+  alertContainer.innerHTML = `
+    <div class="budget-status ${statusClass}">
+      <h3>${statusTitle}</h3>
+
+      <p>Monthly Budget: <strong>${money(budget)}</strong></p>
+
+      <p>Total Expenses: <strong>${money(monthlyExpenses)}</strong></p>
+
+      <p>Budget Usage: <strong>${percentage.toFixed(1)}%</strong></p>
+
+      <p>
+        ${remaining >= 0
+          ? "Remaining Budget: " + money(remaining)
+          : "Exceeded Amount: " + money(Math.abs(remaining))}
+      </p>
+    </div>
+  `;
+}
+
 function exportExcelReport() {
   const selectedMonth = monthInput.value;
 
@@ -1394,6 +2154,9 @@ document.getElementById("exportExcel").addEventListener("click", exportExcelRepo
 
 // Export PDF Report
 document.getElementById("exportPDF").addEventListener("click", exportPDFReport);
+
+// Save Monthly Budget
+document.getElementById("saveBudgetBtn").addEventListener("click", saveMonthlyBudget);
 
 // Refresh chart when browser window changes size
 window.addEventListener("resize", renderOverheadChart);
