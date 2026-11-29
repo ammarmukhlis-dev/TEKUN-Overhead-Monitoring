@@ -285,6 +285,57 @@
   font-weight: 700;
 }
 
+/* Financial Reports */
+.report-export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.report-export-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fbfcfe;
+}
+
+.report-export-card h3 {
+  margin: 0 0 8px;
+  color: #172033;
+  font-size: 14px;
+}
+
+.report-export-card p {
+  margin: 0 0 18px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.report-btn {
+  width: 100%;
+  padding: 11px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.report-btn:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width: 650px) {
+  .report-export-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
     footer { text-align: center; color: #9aa6b6; font-size: 10px; padding: 10px 0 0; }
 
     @media (max-width: 900px) {
@@ -418,6 +469,34 @@
   <p class="form-hint">
     Monthly expense data is based on your recorded transactions.
   </p>
+</section>
+
+<section class="panel" id="financial-reports">
+  <div class="panel-heading">
+    <div>
+      <h2>Financial Reports</h2>
+      <p>Export your monthly financial records and expense analysis.</p>
+    </div>
+    <span class="section-tag">REPORTS</span>
+  </div>
+
+  <div class="report-export-grid">
+    <div class="report-export-card">
+      <h3>PDF Financial Report</h3>
+      <p>Generate a printable monthly financial report.</p>
+      <button type="button" id="exportPDF" class="report-btn">
+        Export PDF
+      </button>
+    </div>
+
+    <div class="report-export-card">
+      <h3>Excel Expense Report</h3>
+      <p>Download monthly expense records for Excel analysis.</p>
+      <button type="button" id="exportExcel" class="report-btn">
+        Export Excel
+      </button>
+    </div>
+  </div>
 </section>
 
 <section class="panel" id="cost-breakdown">
@@ -560,6 +639,7 @@
       </div>
     </main>
   </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <script>
     const form = document.getElementById("expenseForm");
@@ -1108,6 +1188,212 @@ function renderCategoryAnalysis() {
   });
 }
 
+function exportExcelReport() {
+  const selectedMonth = monthInput.value;
+
+  const monthExpenses = expenses.filter(
+    expense => expense.month === selectedMonth
+  );
+
+  if (monthExpenses.length === 0) {
+    alert("No expense records available for this month.");
+    return;
+  }
+
+  const headers = [
+    "Month",
+    "Expense Category",
+    "Cost Type",
+    "Amount (RM)"
+  ];
+
+  const rows = monthExpenses.map(expense => [
+    expense.month,
+    expense.category,
+    expense.type,
+    Number(expense.amount || 0).toFixed(2)
+  ]);
+
+  const csvContent = [
+    headers,
+    ...rows
+  ].map(row =>
+    row.map(value =>
+      '"' + String(value).replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\r\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csvContent],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Expense_Report_" + selectedMonth + ".csv";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+}
+
+function exportPDFReport() {
+  if (!window.jspdf) {
+    alert("PDF library is not available. Please refresh the page.");
+    return;
+  }
+
+  const selectedMonth = monthInput.value;
+
+  const monthExpenses = expenses.filter(
+    expense => expense.month === selectedMonth
+  );
+
+  if (monthExpenses.length === 0) {
+    alert("No expense records available for this month.");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  const fixed = monthExpenses
+    .filter(e => e.type === "Fixed")
+    .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+
+  const variable = monthExpenses
+    .filter(e => e.type === "Variable")
+    .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+
+  const total = fixed + variable;
+
+  const categoryTotals = {};
+
+  monthExpenses.forEach(expense => {
+    const category = expense.category;
+    categoryTotals[category] =
+      (categoryTotals[category] || 0) +
+      Number(expense.amount || 0);
+  });
+
+  const highest = Object.entries(categoryTotals)
+    .sort((a, b) => b[1] - a[1])[0];
+
+  // Report title
+  doc.setFontSize(18);
+  doc.setFont("helvetica", "bold");
+  doc.text("SME Financial Report", 14, 20);
+
+  doc.setFontSize(11);
+  doc.setFont("helvetica", "normal");
+  doc.text("Reporting Month: " + selectedMonth, 14, 30);
+
+  // Monthly summary
+  doc.setFontSize(14);
+  doc.setFont("helvetica", "bold");
+  doc.text("Monthly Expense Summary", 14, 45);
+
+  doc.setFontSize(11);
+  doc.setFont("helvetica", "normal");
+
+  doc.text("Total Fixed Cost: " + money(fixed), 14, 56);
+  doc.text("Total Variable Cost: " + money(variable), 14, 64);
+  doc.text("Total Monthly Expenses: " + money(total), 14, 72);
+
+  // Highest expense category
+  doc.setFontSize(14);
+  doc.setFont("helvetica", "bold");
+  doc.text("Highest Expense Category", 14, 88);
+
+  doc.setFontSize(11);
+  doc.setFont("helvetica", "normal");
+
+  doc.text(
+    highest[0] + " - " + money(highest[1]),
+    14,
+    98
+  );
+
+  // Category breakdown
+  doc.setFontSize(14);
+  doc.setFont("helvetica", "bold");
+  doc.text("Expense Category Breakdown", 14, 116);
+
+  let y = 126;
+
+  doc.setFontSize(10);
+  doc.setFont("helvetica", "normal");
+
+  Object.entries(categoryTotals)
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([category, amount]) => {
+      if (y > 270) {
+        doc.addPage();
+        y = 20;
+      }
+
+      doc.text(category + ": " + money(amount), 14, y);
+      y += 8;
+    });
+
+  // Detailed expense records
+  if (y > 245) {
+    doc.addPage();
+    y = 20;
+  } else {
+    y += 10;
+  }
+
+  doc.setFontSize(14);
+  doc.setFont("helvetica", "bold");
+  doc.text("Detailed Expense Records", 14, y);
+
+  y += 10;
+
+  doc.setFontSize(10);
+  doc.setFont("helvetica", "normal");
+
+  monthExpenses.forEach((expense, index) => {
+    if (y > 275) {
+      doc.addPage();
+      y = 20;
+    }
+
+    const line =
+      (index + 1) + ". " +
+      expense.category + " | " +
+      expense.type + " | " +
+      money(Number(expense.amount || 0));
+
+    doc.text(line, 14, y);
+    y += 8;
+  });
+
+  // Footer
+  const pageCount = doc.internal.getNumberOfPages();
+
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.setFontSize(8);
+    doc.text(
+      "SME Expense & Overhead Monitor - Prototype Demonstration",
+      14,
+      290
+    );
+  }
+
+  doc.save("Financial_Report_" + selectedMonth + ".pdf");
+}
+
+// Export Excel Report
+document.getElementById("exportExcel").addEventListener("click", exportExcelReport);
+
+// Export PDF Report
+document.getElementById("exportPDF").addEventListener("click", exportPDFReport);
 
 // Refresh chart when browser window changes size
 window.addEventListener("resize", renderOverheadChart);
