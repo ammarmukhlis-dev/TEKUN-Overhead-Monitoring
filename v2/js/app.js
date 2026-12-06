@@ -38,7 +38,9 @@ document.addEventListener("DOMContentLoaded", async function () {
     console.log("Version 2.0 initialized successfully!");
 
     // Check whether the current page is the dashboard
-    const isDashboardPage = window.location.pathname.endsWith("/v2/index.html");
+    const isDashboardPage =
+    window.location.pathname.endsWith("/v2/index.html") ||
+    window.location.pathname.endsWith("/v2/");
 
     if (isDashboardPage) {
 
