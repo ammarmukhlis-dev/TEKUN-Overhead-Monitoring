@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SME Expense & Overhead Monitor | Version 2.0</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-mark">SME</div>
+
+            <div>
+                <h1>Expense Monitor</h1>
+                <p>Overhead Management System</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+    <span class="version-label">VERSION 2.0</span>
+
+    <button id="logoutButton" class="logout-button">
+        Logout
+    </button>
+</div>
+    </header>
+
+    <main class="app-main">
+
+        <section class="welcome-section">
+            <h2>Welcome to SME Expense & Overhead Monitor</h2>
+
+            <p>
+                Manage business expenses, monitor overhead costs
+                and make better financial decisions.
+            </p>
+        </section>
+
+        <!-- USER PROFILE SECTION -->
+        <section class="profile-section">
+
+            <h2>User Profile</h2>
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    U
+                </div>
+
+                <div class="profile-details">
+
+                    <h3 id="profileName">Loading user...</h3>
+
+                    <p id="profileEmail">Loading email...</p>
+
+                    <span class="profile-status">
+                        Active Account
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BUSINESS REGISTRATION SECTION -->
+        <section class="business-section">
+
+            <h2>Business Management</h2>
+
+            <div class="business-card">
+
+                <h3>Register Your Business</h3>
+
+                <p>
+                    Add your business to start managing expenses
+                    and monitoring overhead costs.
+                </p>
+
+                <form id="businessForm">
+
+                    <div class="form-group">
+
+                        <label for="businessName">
+                            Business Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="businessName"
+                            placeholder="Enter your business name"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" id="businessSubmitButton">
+                        Register Business
+                    </button>
+
+                </form>
+
+                <p id="businessMessage"></p>
+
+                <!-- REGISTERED BUSINESS LIST -->
+                <div class="registered-businesses">
+
+                    <h3>My Businesses</h3>
+
+                    <div id="businessList">
+                        <p>Loading businesses...</p>
+                    </div>
+
+                </div>
+
+<!-- BUSINESS TEAM MANAGEMENT -->
+<section class="business-team-section">
+
+    <h2>Business Team Management</h2>
+
+    <div class="business-team-card">
+
+        <div class="business-team-header">
+            <h3>Team Members</h3>
+            <p>
+                Manage the members who have access
+                to your selected business.
+            </p>
+        </div>
+
+
+<!-- INVITE STAFF FORM -->
+
+<div class="staff-invitation-form">
+
+    <h3>Invite New Staff</h3>
+
+    <p>
+        Send an email invitation to add a new staff member
+        to this business.
+    </p>
+
+    <form id="staffInvitationForm">
+
+        <div class="form-group">
+
+            <label for="staffInvitationEmail">
+                Staff Email Address
+            </label>
+
+            <input
+                type="email"
+                id="staffInvitationEmail"
+                placeholder="Enter staff email address"
+                required
+            >
+
+        </div>
+
+        <button type="submit" id="staffInvitationButton">
+            Send Invitation
+        </button>
+
+        <p id="staffInvitationMessage"></p>
+
+    </form>
+
+</div>
+
+        <div id="businessTeamList">
+            <p>Please select a business first.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ACTIVE BUSINESS SECTION -->
+<div class="active-business-section">
+    <h3>Active Business</h3>
+
+    <div class="active-business-card">
+        <p id="activeBusinessName">
+            No business selected
+        </p>
+
+        <span id="activeBusinessStatus">
+            Please select a business to continue.
+        </span>
+    </div>
+</div>
+
+            </div>
+
+        </section>
+
+<!-- EXPENSE MANAGEMENT SECTION -->
+<section class="expense-section">
+
+    <h2>Expense Management</h2>
+
+    <div class="expense-card">
+
+        <h3>Add New Expense</h3>
+
+        <p>
+            Record your business expenses and monitor
+            your overhead costs.
+        </p>
+
+        <form id="expenseForm">
+
+            <div class="form-group">
+                <label for="expenseDescription">
+                    Expense Description
+                </label>
+
+                <input
+                    type="text"
+                    id="expenseDescription"
+                    placeholder="Enter expense description"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="expenseCategory">
+                    Expense Category
+                </label>
+
+                <input
+                    type="text"
+                    id="expenseCategory"
+                    placeholder="e.g. Rent, Electricity, Salary"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="expenseType">
+                    Cost Type
+                </label>
+
+                <select id="expenseType" required>
+                    <option value="">Select Cost Type</option>
+                    <option value="fixed">Fixed Cost</option>
+                    <option value="variable">Variable Cost</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="expenseAmount">
+                    Amount (RM)
+                </label>
+
+                <input
+                    type="number"
+                    id="expenseAmount"
+                    placeholder="Enter amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="expenseDate">
+                    Expense Date
+                </label>
+
+                <input
+                    type="date"
+                    id="expenseDate"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="expenseSubmitButton">
+                Add Expense
+            </button>
+
+        </form>
+
+        <p id="expenseMessage"></p>
+
+    </div>
+
+</section>
+
+<section class="expense-summary-section">
+
+    <h2>Expense Summary</h2>
+
+    <div class="expense-summary-grid">
+
+        <div class="expense-summary-card">
+            <h3>💰 Total Expenses</h3>
+            <p id="summaryTotalExpenses">RM 0.00</p>
+        </div>
+
+        <div class="expense-summary-card">
+            <h3>🔒 Fixed Cost</h3>
+            <p id="summaryFixedCost">RM 0.00</p>
+        </div>
+
+        <div class="expense-summary-card">
+            <h3>📈 Variable Cost</h3>
+            <p id="summaryVariableCost">RM 0.00</p>
+        </div>
+
+        <div class="expense-summary-card">
+            <h3>🧾 Total Transactions</h3>
+            <p id="summaryTotalTransactions">0</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="expense-visualization-section">
+
+    <h2>Expense Cost Breakdown</h2>
+
+    <div class="expense-visualization-card">
+
+        <!-- FIXED COST -->
+
+        <div class="cost-breakdown-item">
+
+            <div class="cost-breakdown-header">
+                <h3>Fixed Cost</h3>
+                <p id="visualFixedCost">RM 0.00</p>
+            </div>
+
+            <div class="cost-progress-track">
+                <div
+                    id="fixedCostProgress"
+                    class="cost-progress-bar fixed-progress"
+                ></div>
+            </div>
+
+            <span id="fixedCostPercentage">0%</span>
+
+        </div>
+
+
+        <!-- VARIABLE COST -->
+
+        <div class="cost-breakdown-item">
+
+            <div class="cost-breakdown-header">
+                <h3>Variable Cost</h3>
+                <p id="visualVariableCost">RM 0.00</p>
+            </div>
+
+            <div class="cost-progress-track">
+                <div
+                    id="variableCostProgress"
+                    class="cost-progress-bar variable-progress"
+                ></div>
+            </div>
+
+            <span id="variableCostPercentage">0%</span>
+
+        </div>
+
+
+        <!-- TOTAL EXPENSES -->
+
+        <div class="cost-breakdown-total">
+            <span>Total Expenses</span>
+            <strong id="visualTotalExpenses">RM 0.00</strong>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MONTHLY EXPENSE TREND -->
+
+<section class="monthly-expense-section">
+
+    <h2>Monthly Expense Trend</h2>
+
+    <div class="monthly-expense-card">
+
+        <div class="monthly-expense-header">
+            <h3>Monthly Expenses</h3>
+            <p>Track your expenses over time.</p>
+        </div>
+
+        <div id="monthlyExpenseChart">
+            <p>Loading monthly expense data...</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPENSE CATEGORY BREAKDOWN -->
+<section class="category-breakdown-section">
+
+    <h2>Expense Category Breakdown</h2>
+
+    <div class="category-breakdown-card">
+
+        <div class="category-breakdown-header">
+
+            <h3>Expenses by Category</h3>
+
+            <p>
+                Understand where your business money goes.
+            </p>
+
+        </div>
+
+        <div id="categoryBreakdownChart">
+
+            <p>Loading expense category data...</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPENSE INSIGHTS DASHBOARD -->
+<section class="expense-insights-section">
+
+    <h2>Expense Insights</h2>
+
+    <div class="expense-insights-grid">
+
+        <div class="expense-insight-card">
+            <h3>🏆 Highest Expense Category</h3>
+            <p id="highestExpenseCategory">-</p>
+        </div>
+
+        <div class="expense-insight-card">
+            <h3>📊 Average Expense</h3>
+            <p id="averageExpense">RM 0.00</p>
+        </div>
+
+        <div class="expense-insight-card">
+            <h3>💰 Largest Transaction</h3>
+            <p id="largestTransaction">RM 0.00</p>
+        </div>
+
+        <div class="expense-insight-card">
+            <h3>📁 Total Expense Categories</h3>
+            <p id="totalExpenseCategories">0</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MONTHLY EXPENSE COMPARISON -->
+<section class="monthly-comparison-section">
+
+    <h2>Monthly Expense Comparison</h2>
+
+    <div class="monthly-comparison-card">
+
+        <div class="monthly-comparison-header">
+
+            <h3>Current Month vs Previous Month</h3>
+
+            <p>
+                Compare your business spending between two months.
+            </p>
+
+        </div>
+
+        <div class="monthly-comparison-grid">
+
+            <div class="comparison-item">
+                <h4>Current Month</h4>
+                <p id="currentMonthExpenses">RM 0.00</p>
+            </div>
+
+            <div class="comparison-item">
+                <h4>Previous Month</h4>
+                <p id="previousMonthExpenses">RM 0.00</p>
+            </div>
+
+        </div>
+
+        <div class="comparison-result">
+
+            <h4>Expense Change</h4>
+
+            <p id="monthlyExpenseChange">0%</p>
+
+            <span id="monthlyExpenseComparisonMessage">
+                Waiting for expense data...
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SMART EXPENSE ALERTS -->
+<section class="smart-expense-alerts-section">
+
+    <h2>Smart Expense Alerts</h2>
+
+    <div class="smart-expense-alerts-card">
+
+        <div class="smart-expense-alerts-header">
+
+            <h3>Expense Monitoring</h3>
+
+            <p>
+                Monitor unusual spending and important expense changes.
+            </p>
+
+        </div>
+
+        <div id="smartExpenseAlerts">
+
+            <p>Analyzing expense records...</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPENSE PERFORMANCE DASHBOARD -->
+
+<section class="expense-performance-section">
+
+    <h2>Expense Performance Dashboard</h2>
+
+    <div class="expense-performance-card">
+
+        <div class="expense-performance-header">
+
+            <h3>Business Expense Performance</h3>
+
+            <p>
+                Monitor and evaluate your business spending performance.
+            </p>
+
+        </div>
+
+        <div id="expensePerformanceOverview">
+
+            <p>Analyzing expense performance...</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPENSE RECORDS SECTION -->
+<section class="expense-records-section">
+
+    <h2>Expense Records</h2>
+
+    <div class="expense-records-card">
+
+        <div class="expense-records-header">
+            <h3>Business Expenses</h3>
+
+            <p>
+                View all recorded expenses for your active business.
+            </p>
+        </div>
+        <div class="expense-search-container">
+
+    <input
+        type="text"
+        id="expenseSearchInput"
+        placeholder="Search expenses by description or category..."
+    >
+
+</div>
+
+<div class="expense-filter-container">
+
+    <select id="expenseTypeFilter">
+
+        <option value="all">All Expenses</option>
+        <option value="fixed">Fixed Cost</option>
+        <option value="variable">Variable Cost</option>
+
+    </select>
+
+</div>
+
+<div class="expense-date-filter-container">
+
+    <select id="expenseDateFilter">
+
+        <option value="all">All Dates</option>
+        <option value="today">Today</option>
+        <option value="month">This Month</option>
+        <option value="year">This Year</option>
+        <option value="custom">Custom Date Range</option>
+
+    </select>
+
+</div>
+
+<div id="customDateRange" class="custom-date-range">
+
+    <div>
+        <label for="expenseStartDate">Start Date</label>
+        <input
+            type="date"
+            id="expenseStartDate"
+        >
+    </div>
+
+<div class="expense-filter-actions">
+    <button
+        type="button"
+        id="resetExpenseFilters"
+        class="reset-expense-filters-button"
+    >
+        Reset Filters
+    </button>
+</div>
+
+<div class="expense-sort-container">
+    <select id="expenseSort">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="highest">Highest Amount</option>
+        <option value="lowest">Lowest Amount</option>
+    </select>
+</div>
+
+    <div>
+        <label for="expenseEndDate">End Date</label>
+        <input
+            type="date"
+            id="expenseEndDate"
+        >
+    </div>
+
+</div>
+
+        <div id="expenseRecordsList">
+
+            <p>Loading expense records...</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <section class="setup-section">
+            <h2>System Setup</h2>
+
+            <p>
+                Your new business management platform is being prepared.
+            </p>
+
+            <div class="setup-status">
+                <span class="status-dot"></span>
+                Version 2.0 Development Environment
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer">
+        <p>SME Expense & Overhead Monitor &copy; 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>
