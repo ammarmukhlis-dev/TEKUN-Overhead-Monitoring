@@ -70,7 +70,7 @@
         </section>
 
         <!-- BUSINESS REGISTRATION SECTION -->
-        <section class="business-section">
+        <section class="business-section" id="businessManagementSection">
 
             <h2>Business Management</h2>
 
@@ -119,8 +119,12 @@
 
                 </div>
 
+    </div>
+
+</section>
+
 <!-- BUSINESS TEAM MANAGEMENT -->
-<section class="business-team-section">
+<section class="business-team-section" id="businessTeamSection">
 
     <h2>Business Team Management</h2>
 
@@ -129,7 +133,7 @@
         <div class="business-team-header">
             <h3>Team Members</h3>
             <p>
-                Manage the members who have access
+                View the members who have access
                 to your selected business.
             </p>
         </div>
@@ -181,27 +185,118 @@
 
 </section>
 
+
 <!-- ACTIVE BUSINESS SECTION -->
 <div class="active-business-section">
-    <h3>Active Business</h3>
 
-    <div class="active-business-card">
-        <p id="activeBusinessName">
-            No business selected
-        </p>
+    <div class="active-business-header">
+        <div>
+            <h3>Active Business</h3>
+            <p>Your currently selected business workspace.</p>
+        </div>
 
-        <span id="activeBusinessStatus">
-            Please select a business to continue.
+        <span class="active-business-badge">
+            <span class="active-business-dot"></span>
+            ACTIVE
         </span>
     </div>
+
+    <!-- STAFF WORKSPACE ROLE -->
+<div class="staff-workspace-role" id="staffWorkspaceRole">
+
+    <span class="staff-role-icon">👤</span>
+
+    <div>
+        <span class="staff-role-label">YOUR ACCESS ROLE</span>
+        <strong>Staff Member</strong>
+    </div>
+
+    <span class="staff-role-badge">STAFF</span>
+
 </div>
+
+    <div class="active-business-card">
+
+        <div class="active-business-icon">
+            🏢
+        </div>
+
+        <div class="active-business-details">
+
+            <span class="active-business-label">
+                CURRENT BUSINESS
+            </span>
+
+            <h3 id="activeBusinessName">
+                No business selected
+            </h3>
+
+            <p id="activeBusinessStatus">
+                Please select a business to continue.
+            </p>
+
+        </div>
+
+        <div class="active-business-check">
+            ✓
+        </div>
+
+    </div>
+
+</div>
+
 
             </div>
 
         </section>
 
+        </section>
+
+        <!-- STAFF QUICK ACCESS -->
+        <section class="staff-quick-access" id="staffQuickAccess">
+
+            <div class="quick-access-header">
+                <h2>Quick Access</h2>
+                <p>Quickly access your daily workspace tasks.</p>
+            </div>
+
+            <div class="quick-access-grid">
+
+                <a href="#expenseManagementSection"
+                   class="quick-access-card">
+
+                    <div class="quick-access-icon">➕</div>
+
+                    <div>
+                        <h3>Add New Expense</h3>
+                        <p>Record a new business expense.</p>
+                    </div>
+
+                    <span class="quick-access-arrow">→</span>
+
+                </a>
+
+                <a href="#expenseRecordsSection"
+                   class="quick-access-card">
+
+                    <div class="quick-access-icon">📋</div>
+
+                    <div>
+                        <h3>View Expense Records</h3>
+                        <p>Search and review recorded expenses.</p>
+                    </div>
+
+                    <span class="quick-access-arrow">→</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
 <!-- EXPENSE MANAGEMENT SECTION -->
-<section class="expense-section">
+<section class="expense-section" id="expenseManagementSection">
 
     <h2>Expense Management</h2>
 
@@ -293,7 +388,7 @@
 
 </section>
 
-<section class="expense-summary-section">
+<section class="expense-summary-section" id="expenseSummarySection">
 
     <h2>Expense Summary</h2>
 
@@ -324,7 +419,7 @@
 </section>
 
 
-<section class="expense-visualization-section">
+<section class="expense-visualization-section" id="expenseVisualizationSection">
 
     <h2>Expense Cost Breakdown</h2>
 
@@ -385,7 +480,7 @@
 
 <!-- MONTHLY EXPENSE TREND -->
 
-<section class="monthly-expense-section">
+<section class="monthly-expense-section" id="monthlyExpenseSection">
 
     <h2>Monthly Expense Trend</h2>
 
@@ -405,7 +500,7 @@
 </section>
 
 <!-- EXPENSE CATEGORY BREAKDOWN -->
-<section class="category-breakdown-section">
+<section class="category-breakdown-section" id="categoryBreakdownSection">
 
     <h2>Expense Category Breakdown</h2>
 
@@ -432,7 +527,7 @@
 </section>
 
 <!-- EXPENSE INSIGHTS DASHBOARD -->
-<section class="expense-insights-section">
+<section class="expense-insights-section" id="expenseInsightsSection">
 
     <h2>Expense Insights</h2>
 
@@ -510,7 +605,7 @@
 </section>
 
 <!-- SMART EXPENSE ALERTS -->
-<section class="smart-expense-alerts-section">
+<section class="smart-expense-alerts-section" id="smartExpenseAlertsSection">
 
     <h2>Smart Expense Alerts</h2>
 
@@ -538,7 +633,7 @@
 
 <!-- EXPENSE PERFORMANCE DASHBOARD -->
 
-<section class="expense-performance-section">
+<section class="expense-performance-section" id="expensePerformanceSection">
 
     <h2>Expense Performance Dashboard</h2>
 
@@ -565,7 +660,7 @@
 </section>
 
 <!-- EXPENSE RECORDS SECTION -->
-<section class="expense-records-section">
+<section class="expense-records-section" id="expenseRecordsSection">
 
     <h2>Expense Records</h2>
 

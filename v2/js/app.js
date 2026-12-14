@@ -326,6 +326,14 @@ async function loadBusinessTeam() {
     const businessTeamList =
         document.getElementById("businessTeamList");
 
+    const businessTeamSection =
+        document.getElementById("businessTeamSection");
+    
+    let membership = null;
+
+    const businessManagementSection =
+        document.getElementById("businessManagementSection");
+
     if (!businessTeamList) return;
 
     const activeBusinessId =
@@ -336,6 +344,167 @@ async function loadBusinessTeam() {
             "Please select a business first.";
         return;
     }
+
+// CHECK CURRENT USER ROLE
+const staffInvitationForm =
+    document.querySelector(".staff-invitation-form");
+
+if (staffInvitationForm) {
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        throw userError || new Error("User not authenticated.");
+    }
+
+    const { data: membershipData, error: membershipError } =
+    await supabaseClient
+        .from("business_members")
+        .select("role")
+        .eq("business_id", activeBusinessId)
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+membership = membershipData;
+
+    if (membershipError) {
+        throw membershipError;
+    }
+
+    staffInvitationForm.style.display =
+        membership && membership.role === "owner"
+            ? "block"
+            : "none";
+}
+
+// CONTROL BUSINESS MANAGEMENT VISIBILITY
+if (businessManagementSection) {
+    businessManagementSection.style.display =
+        membership && membership.role === "owner"
+            ? "block"
+            : "none";
+}
+
+// DISPLAY BUSINESS TEAM SECTION
+if (businessTeamSection) {
+    businessTeamSection.style.display =
+        membership ? "block" : "none";
+}
+
+// CONTROL STAFF WORKSPACE ROLE BADGE
+
+const staffWorkspaceRole =
+    document.getElementById("staffWorkspaceRole");
+
+if (staffWorkspaceRole) {
+
+    staffWorkspaceRole.style.display =
+        membership && membership.role === "staff"
+            ? "flex"
+            : "none";
+
+}
+
+// CONTROL STAFF QUICK ACCESS
+
+const staffQuickAccess =
+    document.getElementById("staffQuickAccess");
+
+if (staffQuickAccess) {
+
+    staffQuickAccess.style.display =
+        membership && membership.role === "staff"
+            ? "block"
+            : "none";
+
+}
+
+// CONTROL STAFF EXPENSE SUMMARY
+
+const expenseSummarySection =
+    document.getElementById("expenseSummarySection");
+
+if (expenseSummarySection) {
+
+    expenseSummarySection.style.display =
+        membership
+            ? "block"
+            : "none";
+
+}
+
+// CONTROL EXPENSE VISUALIZATION
+
+const expenseVisualizationSection =
+    document.getElementById("expenseVisualizationSection");
+
+if (expenseVisualizationSection) {
+
+    expenseVisualizationSection.style.display =
+        membership
+            ? "block"
+            : "none";
+
+}
+
+// CONTROL MONTHLY EXPENSE TREND
+
+const monthlyExpenseSection =
+    document.getElementById("monthlyExpenseSection");
+
+if (monthlyExpenseSection) {
+
+    monthlyExpenseSection.style.display =
+        membership
+            ? "block"
+            : "none";
+
+}
+
+// CONTROL CATEGORY BREAKDOWN
+
+const categoryBreakdownSection =
+    document.getElementById("categoryBreakdownSection");
+
+if (categoryBreakdownSection) {
+
+    categoryBreakdownSection.style.display =
+        membership
+            ? "block"
+            : "none";
+
+}
+
+// CONTROL EXPENSE INSIGHTS
+
+const expenseInsightsSection =
+    document.getElementById("expenseInsightsSection");
+
+if (expenseInsightsSection) {
+    expenseInsightsSection.style.display =
+        membership ? "block" : "none";
+}
+
+// CONTROL SMART EXPENSE ALERTS
+
+const smartExpenseAlertsSection =
+    document.getElementById("smartExpenseAlertsSection");
+
+if (smartExpenseAlertsSection) {
+    smartExpenseAlertsSection.style.display =
+        membership ? "block" : "none";
+}
+
+// CONTROL EXPENSE PERFORMANCE DASHBOARD
+
+const expensePerformanceSection =
+    document.getElementById("expensePerformanceSection");
+
+if (expensePerformanceSection) {
+    expensePerformanceSection.style.display =
+        membership ? "block" : "none";
+}
 
     businessTeamList.textContent =
         "Loading team members...";
@@ -623,6 +792,8 @@ async function loadExpenseRecords() {
     const activeBusinessId =
         localStorage.getItem("activeBusinessId");
 
+    let currentUserRole = null;
+
    if (!activeBusinessId) {
 
     expenseRecordsList.textContent =
@@ -672,6 +843,31 @@ async function loadExpenseRecords() {
         "Loading expense records...";
 
     try {
+                const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) {
+            throw userError;
+        }
+
+        if (user && activeBusinessId) {
+
+            const { data: membership, error: membershipError } =
+                await supabaseClient
+                    .from("business_members")
+                    .select("role")
+                    .eq("business_id", activeBusinessId)
+                    .eq("user_id", user.id)
+                    .maybeSingle();
+
+            if (membershipError) {
+                throw membershipError;
+            }
+
+            currentUserRole = membership?.role || null;
+
+            console.log("Detected Expense Role:", currentUserRole);
+        }
 
         const { data, error } = await supabaseClient
             .from("expenses")
@@ -1534,10 +1730,15 @@ deleteButton.addEventListener("click", async function () {
             details.appendChild(date);
             details.appendChild(type);
 
-            item.appendChild(details);
-            item.appendChild(amount);
-            item.appendChild(editButton);
-            item.appendChild(deleteButton);
+        item.appendChild(details);
+item.appendChild(amount);
+
+console.log("Current User Role:", currentUserRole);
+
+if (currentUserRole === "owner") {
+    item.appendChild(editButton);
+    item.appendChild(deleteButton);
+}   
 
             expenseRecordsList.appendChild(item);
 
@@ -1900,6 +2101,37 @@ if (expenseForm) {
 
         const activeBusinessId =
             localStorage.getItem("activeBusinessId");
+
+        let currentUserRole = null;
+
+const { data: { user }, error: userError } =
+    await supabaseClient.auth.getUser();
+
+if (userError) {
+    throw userError;
+}
+
+console.log("User ID:", user?.id);
+console.log("Active Business ID:", activeBusinessId);
+
+if (user && activeBusinessId) {
+
+    const { data: membership, error: membershipError } =
+        await supabaseClient
+            .from("business_members")
+            .select("role")
+            .eq("business_id", activeBusinessId)
+            .eq("user_id", user.id)
+            .maybeSingle();
+
+    if (membershipError) {
+        throw membershipError;
+    }
+
+    currentUserRole = membership?.role || null;
+    console.log("Membership Data:", membership);
+    console.log("Detected Role:", currentUserRole);
+}
 
         const description =
             document.getElementById("expenseDescription").value.trim();

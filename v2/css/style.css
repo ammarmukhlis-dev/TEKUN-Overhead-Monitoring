@@ -1974,3 +1974,334 @@ body {
     margin-top: 12px;
     font-size: 13px;
 }
+
+/* BUSINESS TEAM MEMBER CARD */
+
+.business-team-member {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 20px;
+    margin-bottom: 15px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.business-team-member p {
+    margin: 5px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.business-team-role {
+    display: inline-block;
+
+    padding: 7px 14px;
+
+    background: #e8efff;
+    color: #2855c5;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .business-team-member {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+}
+
+/* ACTIVE BUSINESS - MODERN DESIGN */
+
+.active-business-section {
+    margin: 25px 0;
+}
+
+.active-business-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.active-business-header h3 {
+    margin: 0 0 5px;
+    font-size: 20px;
+}
+
+.active-business-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.active-business-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.active-business-dot {
+    width: 7px;
+    height: 7px;
+    background: #16a34a;
+    border-radius: 50%;
+}
+
+.active-business-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    background: linear-gradient(135deg, #172554, #1e40af);
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(30, 64, 175, 0.15);
+    color: #ffffff;
+}
+
+.active-business-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 55px;
+    height: 55px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    font-size: 27px;
+}
+
+.active-business-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.active-business-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.active-business-details h3 {
+    margin: 0 0 7px;
+    color: #ffffff;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.active-business-details p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+.active-business-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    background: rgba(134, 239, 172, 0.2);
+    color: #86efac;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+
+    .active-business-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .active-business-details h3 {
+        font-size: 16px;
+    }
+
+    .active-business-header {
+        align-items: flex-start;
+    }
+
+}
+
+/* FORCE CURRENT BUSINESS LABEL TO WHITE */
+
+.active-business-card .active-business-details .active-business-label {
+    color: #ffffff !important;
+}
+/* STAFF WORKSPACE ROLE */
+
+.staff-workspace-role {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    margin: 15px 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.staff-role-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.staff-role-label {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.staff-workspace-role strong {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.staff-role-badge {
+    margin-left: auto;
+    padding: 7px 13px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+@media (max-width: 600px) {
+    .staff-workspace-role {
+        padding: 14px;
+        gap: 10px;
+    }
+}
+
+/* STAFF QUICK ACCESS */
+
+.staff-quick-access {
+    margin: 25px 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.quick-access-header {
+    margin-bottom: 20px;
+}
+
+.quick-access-header h2 {
+    color: #1e293b;
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.quick-access-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.quick-access-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.quick-access-card:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+}
+
+.quick-access-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    border-radius: 12px;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.quick-access-card h3 {
+    color: #1e293b;
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.quick-access-card p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 0;
+}
+
+.quick-access-arrow {
+    margin-left: auto;
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .quick-access-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-quick-access {
+        padding: 16px;
+    }
+
+    .quick-access-card {
+        padding: 16px;
+    }
+}
