@@ -2305,3 +2305,121 @@ body {
         padding: 16px;
     }
 }
+/* FINANCIAL OVERVIEW */
+
+.financial-overview {
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.dashboard-section-title {
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+@media (max-width: 600px) {
+
+    .financial-overview {
+        padding: 16px;
+        margin: 20px 0;
+    }
+
+    .dashboard-section-title {
+        font-size: 19px;
+        margin-bottom: 15px;
+    }
+
+}
+/* EXPENSE ANALYTICS */
+
+.expense-analytics {
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .expense-analytics {
+        padding: 16px;
+        margin: 20px 0;
+    }
+
+}
+/* EXPENSE MANAGEMENT */
+
+.expense-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.expense-management-header {
+    margin-bottom: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .expense-section {
+        padding: 16px;
+        margin: 20px 0;
+    }
+
+}
+/* DASHBOARD OVERVIEW */
+
+.dashboard-overview {
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .dashboard-overview {
+        padding: 16px;
+        margin: 20px 0;
+    }
+
+}
+/* BUSINESS TEAM MANAGEMENT */
+
+.business-team-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.business-team-management-header {
+    margin-bottom: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .business-team-section {
+        padding: 16px;
+        margin: 20px 0;
+    }
+
+}
