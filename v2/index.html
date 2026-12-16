@@ -29,25 +29,83 @@
                 Logout
             </button>
         </div>
-    </header>
+</header>
 
-    <main class="app-main">
+<!-- DASHBOARD NAVIGATION -->
+<nav class="dashboard-navigation" id="dashboardNavigation">
+
+    <div class="dashboard-nav-container">
+
+        <a href="#dashboardOverview" class="dashboard-nav-link active">
+            <span class="nav-icon">⌂</span>
+            <span>Overview</span>
+        </a>
+
+        <a href="#businessTeamSection" class="dashboard-nav-link">
+            <span class="nav-icon">♙</span>
+            <span>Business Team</span>
+        </a>
+
+        <a href="#expenseManagementSection" class="dashboard-nav-link">
+            <span class="nav-icon">▤</span>
+            <span>Expenses</span>
+        </a>
+
+        <a href="#financialOverviewSection" class="dashboard-nav-link">
+            <span class="nav-icon">▥</span>
+            <span>Financial</span>
+        </a>
+
+        <a href="#expenseAnalyticsSection" class="dashboard-nav-link">
+            <span class="nav-icon">▧</span>
+            <span>Analytics</span>
+        </a>
+
+    </div>
+
+</nav>
+
+<main class="app-main">
 
 <!-- DASHBOARD OVERVIEW -->
-<div class="dashboard-overview">
+<div class="dashboard-overview" id="dashboardOverview">
 
     <h2 class="dashboard-section-title">
         Dashboard Overview
     </h2>
 
-        <section class="welcome-section">
-            <h2>Welcome to SME Expense & Overhead Monitor</h2>
+    <section class="welcome-section">
 
-            <p>
-                Manage business expenses, monitor overhead costs
-                and make better financial decisions.
-            </p>
-        </section>
+    <div class="welcome-content">
+
+        <span class="welcome-label">
+            BUSINESS FINANCE DASHBOARD
+        </span>
+
+        <h2>
+            Take Control of Your Business Finances
+        </h2>
+
+        <p>
+            Track expenses, manage overheads, and make smarter
+            financial decisions with confidence.
+        </p>
+
+    </div>
+
+    <div class="welcome-date-card">
+
+        <span class="welcome-date-label">
+            TODAY
+        </span>
+
+        <h3 id="dashboardCurrentDate">
+            Loading date...
+        </h3>
+
+    </div>
+
+</section>
 
         <!-- USER PROFILE SECTION -->
         <section class="profile-section">
@@ -457,7 +515,7 @@
         </section>
         
         <!-- FINANCIAL OVERVIEW -->
-        <div class="financial-overview">
+        <div class="financial-overview" id="financialOverviewSection">
 
             <h2 class="dashboard-section-title">
                 Financial Overview
@@ -551,7 +609,7 @@
         </div>
 
 <!-- EXPENSE ANALYTICS -->
-<div class="expense-analytics">
+<div class="expense-analytics" id="expenseAnalyticsSection">
 
     <h2 class="dashboard-section-title">
         Expense Analytics

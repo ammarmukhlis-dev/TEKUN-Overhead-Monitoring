@@ -2241,3 +2241,61 @@ if (user && activeBusinessId) {
 
 });
 
+// DASHBOARD NAVIGATION
+
+const dashboardNavLinks =
+    document.querySelectorAll(".dashboard-nav-link");
+
+const dashboardSections = [
+    document.getElementById("dashboardOverview"),
+    document.getElementById("businessTeamSection"),
+    document.getElementById("expenseManagementSection"),
+    document.getElementById("financialOverviewSection"),
+    document.getElementById("expenseAnalyticsSection")
+].filter(Boolean);
+
+const navObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            dashboardNavLinks.forEach(link => {
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") ===
+                    `#${entry.target.id}`
+                );
+
+            });
+
+        }
+
+    });
+
+}, {
+    rootMargin: "-100px 0px -65% 0px"
+});
+
+dashboardSections.forEach(section => {
+    navObserver.observe(section);
+});
+
+// DASHBOARD CURRENT DATE
+
+const dashboardCurrentDate =
+    document.getElementById("dashboardCurrentDate");
+
+if (dashboardCurrentDate) {
+
+    const today = new Date();
+
+    dashboardCurrentDate.textContent =
+        today.toLocaleDateString("en-MY", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+
+}
